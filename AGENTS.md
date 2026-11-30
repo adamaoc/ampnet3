@@ -83,26 +83,30 @@ Put new shared types in `src/types/` as `type`, not `interface`. Import them wit
 
 Use a client component only for something that has to run in the browser, such as the theme toggle.
 
-## UI review screenshots
+<!-- home:ui-review-screenshots start. Managed in the home repo (shared/ui-review-screenshots.md). Edit it there and run bin/push-shared; local edits are overwritten. -->
+## UI changes and review screenshots
 
-Skip this section when the change does not change what a person sees.
+If the work does not change what a person sees on a screen, skip this section.
 
-Do not chase a design score. Match the screen you edited.
+Do not chase a design score. Work from the defect list in the handoff or review, and match the screen you edited. Reuse existing brand, type, and color tokens. Do not let polish drain brand color to gray.
 
-For a small visual fix, attach one before and one after, at phone width 390 and desktop width 1280, in light and dark.
+When a UI change is ready for review, attach screenshots to the pull request:
+- **Small visual fix:** one before and one after, at phone width 390 and desktop width 1280, in light and dark if the product has both.
+- **Larger layout or visual pass:** before (current `main`) and after of each changed screen, at 390 and 1280, light and dark if the product has both. Include empty, error, or loading states when the screen has them. When the work is polish, also attach one annotated before-and-after image with numbered callouts.
 
-For a larger layout or visual pass, attach before (current `main`) and after of each changed screen, at 390 and 1280, in light and dark. Include an empty, error, or loading state only when that screen has one. When the work is polish, also attach one annotated before-and-after image with numbered callouts.
+Throw out clipped, wrong-page, or unreadable captures.
 
-Throw out clipped, wrong-page, or unreadable shots.
+How to put screenshots on the PR: GitHub's comment API does not show a local file path pasted into Markdown. As of GitHub CLI 2.99.0 (September 2026), upload shots with `--attach`. You need write access to the repo.
 
-Do not commit review screenshots. A path committed in the repo does not show up in the pull request description. Keep them out of `docs/`, `public/`, `screenshots/`, and content image folders. Do not upload personal or admin UI shots to a public bucket.
+1. Check `gh --version`. If it is older than 2.99.0, update GitHub CLI. Do not report that GitHub forbids images.
+2. Write the PR body in a markdown file that references the local files, for example `![Home, 1280, after](./home-1280-after.png)`.
+3. Update the PR with: `gh pr edit --body-file ./pr-body.md --attach ./home-1280-before.png --attach ./home-1280-after.png`
 
-How to put the shots on the pull request:
+gh uploads each file and rewrites the local paths to github.com/user-attachments/assets/... URLs, the same kind a browser paste creates. Repeat `--attach` for every image. Keep each image under 10 MB. PNG, JPEG, GIF, and WebP are fine.
 
-1. Check `gh --version`. You need GitHub CLI 2.99.0 or newer (September 2026). If it is older, update GitHub CLI. Do not report that GitHub forbids images. You also need write access to the repo.
-2. Write the pull request body in a markdown file that points at the local files, for example `![Home, 1280, after](./home-1280-after.png)`.
-3. Update the pull request with `gh pr edit --body-file ./pr-body.md --attach ./home-1280-before.png --attach ./home-1280-after.png`
+Do not commit review screenshots into the repo (not under docs/, public/, screenshots/, or content image folders). They are not site assets. On private repos, committed files also will not render in the PR description via raw.githubusercontent.com. Do not upload personal or admin UI shots to a public bucket.
 
-Repeat `--attach` for every image. Keep each image under 10 MB. PNG, JPEG, GIF, and WebP are fine. `gh` uploads each file and rewrites the local paths to `github.com/user-attachments/assets/...` URLs.
+If you can message Designer, send the same pack there. If you cannot, the pull request is the mailbox. Do not open a live design chat during the build.
 
 Docs: https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli
+<!-- home:ui-review-screenshots end -->
