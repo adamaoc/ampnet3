@@ -9,12 +9,15 @@ type WorkCardProps = {
   work: WorkItem;
   emphasis?: 'lead' | 'standard';
   className?: string;
+  /** Home page only: lift, glow, and zoom on hover. */
+  playful?: boolean;
 };
 
 export default function WorkCard({
   work,
   emphasis = 'standard',
   className = '',
+  playful = false,
 }: WorkCardProps) {
   const summary = work.summary || work.excerpt || work.description;
   const cover = Boolean(work.hasCover && work.image);
@@ -26,9 +29,13 @@ export default function WorkCard({
       href={getWorkHref(work)}
       className={`group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-slate-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600 ${
         lead || banner ? 'block w-full' : 'flex gap-4 p-4'
+      } ${
+        playful
+          ? 'transition duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-xl hover:shadow-orange-500/10 dark:hover:border-pink-500 dark:hover:shadow-pink-500/10'
+          : ''
       } ${className}`}
     >
-      <Thumb work={work} lead={lead} />
+      <Thumb work={work} lead={lead} playful={playful} />
       <div
         className={`min-w-0 flex-1 ${
           lead ? 'p-4 md:p-5' : banner ? 'px-4 py-3' : ''
@@ -71,12 +78,20 @@ export default function WorkCard({
   );
 }
 
-function Thumb({ work, lead }: { work: WorkItem; lead: boolean }) {
+function Thumb({
+  work,
+  lead,
+  playful,
+}: {
+  work: WorkItem;
+  lead: boolean;
+  playful: boolean;
+}) {
   const banner = Boolean(work.hasCover && work.image) && !lead;
   if (lead || banner) {
     return (
       <div
-        className={`relative bg-slate-100 dark:bg-slate-800 ${
+        className={`relative overflow-hidden bg-slate-100 dark:bg-slate-800 ${
           lead ? 'aspect-[16/9]' : 'aspect-[3/1] md:aspect-[5/2]'
         }`}
       >
@@ -84,7 +99,11 @@ function Thumb({ work, lead }: { work: WorkItem; lead: boolean }) {
           src={work.image}
           alt=""
           fill
-          className={`object-cover ${banner ? 'object-top' : ''}`}
+          className={`object-cover ${banner ? 'object-top' : ''} ${
+            playful
+              ? 'transition-transform duration-500 group-hover:scale-[1.04]'
+              : ''
+          }`}
           unoptimized
           {...(lead ? { priority: true } : { loading: 'eager' as const })}
         />

@@ -20,7 +20,7 @@ export default function HomePage() {
       <Services />
       <Work />
       <About />
-      <Contact />
+      <Contact loud />
     </>
   );
 }
