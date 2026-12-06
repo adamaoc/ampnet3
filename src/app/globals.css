@@ -121,3 +121,97 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(to bottom, #0f766e, #dc2626);
 }
+
+/* Home page motion. Used only on the home page. */
+@keyframes home-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+}
+
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes home-shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes home-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes home-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+.home-blob {
+  animation: home-drift 14s ease-in-out infinite;
+}
+
+.home-float {
+  animation: home-float 7s ease-in-out infinite;
+}
+
+.home-shine {
+  background-size: 200% auto;
+  animation: home-shine 6s linear infinite;
+}
+
+.home-marquee {
+  animation: home-marquee 40s linear infinite;
+}
+
+.home-marquee-wrap:hover .home-marquee {
+  animation-play-state: paused;
+}
+
+.group:hover .home-wiggle {
+  animation: home-wiggle 0.5s ease-in-out;
+}
+
+.home-dots {
+  background-image: radial-gradient(rgb(15 23 42 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+[data-theme='dark'] .home-dots {
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.1) 1px,
+    transparent 1px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-blob,
+  .home-float,
+  .home-shine,
+  .home-marquee,
+  .group:hover .home-wiggle {
+    animation: none;
+  }
+}
