@@ -84,6 +84,7 @@ Put new shared types in `src/types/` as `type`, not `interface`. Import them wit
 Use a client component only for something that has to run in the browser, such as the theme toggle.
 
 <!-- home:ui-review-screenshots start. Managed in the home repo (shared/ui-review-screenshots.md). Edit it there and run bin/push-shared; local edits are overwritten. -->
+
 ## UI changes and review screenshots
 
 If the work does not change what a person sees on a screen, skip this section.
@@ -91,6 +92,7 @@ If the work does not change what a person sees on a screen, skip this section.
 Do not chase a design score. Work from the defect list in the handoff or review, and match the screen you edited. Reuse existing brand, type, and color tokens. Do not let polish drain brand color to gray.
 
 When a UI change is ready for review, attach screenshots to the pull request:
+
 - **Small visual fix:** one before and one after, at phone width 390 and desktop width 1280, in light and dark if the product has both.
 - **Larger layout or visual pass:** before (current `main`) and after of each changed screen, at 390 and 1280, light and dark if the product has both. Include empty, error, or loading states when the screen has them. When the work is polish, also attach one annotated before-and-after image with numbered callouts.
 
