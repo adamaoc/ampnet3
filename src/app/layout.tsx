@@ -1,7 +1,9 @@
 import Footer from '@/_components/Footer';
 import Navigation from '@/_components/Navigation';
+import JsonLd from '@/components/JsonLd';
 import { SITE } from '@/data/site-copy';
 import { SITE_ORIGIN } from '@/lib/seo';
+import { organizationJsonLd } from '@/lib/structured-data';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import type React from 'react';
@@ -55,6 +57,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <JsonLd data={organizationJsonLd()} />
+
         {/* Favicon and Icons */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link

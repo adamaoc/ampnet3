@@ -1,12 +1,17 @@
 import Contact from '@/_components/Contact';
 import PlaceholderImage from '@/_components/PlaceholderImage';
+import JsonLd from '@/components/JsonLd';
 import {
   formatPortfolioDate,
   getCategoryLabel,
-  getPortfolioWork,
   getPortfolioWorks,
+  getWorkBySlug,
+  getWorkHref,
+  getWorkSlug,
 } from '@/data/portfolio';
-import { pageMeta } from '@/lib/seo';
+import { caseStudyMeta } from '@/lib/case-study-meta';
+import { portfolioImageAlt, portfolioLogoAlt } from '@/lib/seo';
+import { creativeWorkJsonLd } from '@/lib/structured-data';
 import { headline, lede, secondaryButton, surface } from '@/lib/studio';
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -24,7 +29,7 @@ export function generateStaticParams() {
     .filter(work => work.type !== 'website')
     .map(work => ({
       category: work.category,
-      id: work.id,
+      id: getWorkSlug(work.id),
     }));
 }
 
@@ -33,13 +38,15 @@ export async function generateMetadata({
 }: {
   params: Promise<{ category: string; id: string }>;
 }): Promise<Metadata> {
-  const { id, category } = await params;
-  const work = getPortfolioWork(id);
-  if (!work) return { title: 'Work' };
-  return pageMeta({
+  const { id: slug, category } = await params;
+  const work = getWorkBySlug(slug);
+  if (!work || work.category !== category) return { title: 'Work' };
+  return caseStudyMeta({
     title: work.title,
-    description: work.summary?.trim() || 'Built by AmpNet.',
-    path: `/works/${category}/${id}/`,
+    summary: work.summary,
+    description: work.description,
+    image: work.image,
+    path: getWorkHref(work),
   });
 }
 
@@ -48,8 +55,8 @@ export default async function WorkCaseStudy({
 }: {
   params: Promise<{ category: string; id: string }>;
 }) {
-  const { id, category } = await params;
-  const work = getPortfolioWork(id);
+  const { id: slug, category } = await params;
+  const work = getWorkBySlug(slug);
 
   if (!work || work.type === 'website' || work.category !== category) {
     notFound();
@@ -62,8 +69,18 @@ export default async function WorkCaseStudy({
     plainDescription !== work.summary &&
     !work.creditOnly;
 
+  const path = getWorkHref(work);
+
   return (
     <article className="pb-8 pt-28">
+      <JsonLd
+        data={creativeWorkJsonLd({
+          title: work.title,
+          description: work.description,
+          image: work.image,
+          path,
+        })}
+      />
       <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/works/"
@@ -77,7 +94,7 @@ export default async function WorkCaseStudy({
           <div className="relative mt-6 aspect-[16/8] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
             <Image
               src={work.image}
-              alt=""
+              alt={portfolioImageAlt(work)}
               fill
               className="object-cover"
               unoptimized
@@ -91,7 +108,11 @@ export default async function WorkCaseStudy({
               {work.logo || work.image ? (
                 <Image
                   src={work.logo || work.image}
-                  alt=""
+                  alt={
+                    work.logo
+                      ? portfolioLogoAlt(work.title)
+                      : portfolioImageAlt(work)
+                  }
                   width={64}
                   height={64}
                   className="h-full w-full object-cover"
