@@ -1,12 +1,17 @@
 import Contact from '@/_components/Contact';
 import PlaceholderImage from '@/_components/PlaceholderImage';
+import JsonLd from '@/components/JsonLd';
 import {
   formatPortfolioDate,
-  getPortfolioWork,
   getPortfolioWorks,
   getPublicWebsite,
+  getWorkBySlug,
+  getWorkHref,
+  getWorkSlug,
 } from '@/data/portfolio';
-import { pageMeta } from '@/lib/seo';
+import { caseStudyMeta } from '@/lib/case-study-meta';
+import { portfolioImageAlt, portfolioLogoAlt } from '@/lib/seo';
+import { creativeWorkJsonLd } from '@/lib/structured-data';
 import { headline, lede, secondaryButton, surface } from '@/lib/studio';
 import { ArrowLeft, ArrowUpRight, House } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -17,7 +22,7 @@ import { notFound } from 'next/navigation';
 export function generateStaticParams() {
   return getPortfolioWorks()
     .filter(work => work.type === 'website')
-    .map(work => ({ id: work.id }));
+    .map(work => ({ id: getWorkSlug(work.id) }));
 }
 
 export async function generateMetadata({
@@ -25,13 +30,16 @@ export async function generateMetadata({
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
-  const work = getPortfolioWork(id);
+  const { id: slug } = await params;
+  const work = getWorkBySlug(slug);
   if (!work) return { title: 'Work' };
-  return pageMeta({
+  const website = getPublicWebsite(work.id);
+  return caseStudyMeta({
     title: work.title,
-    description: work.summary?.trim() || 'Built by AmpNet.',
-    path: `/works/websites/${id}/`,
+    summary: work.summary,
+    description: work.description,
+    image: website?.coverImage || work.image,
+    path: getWorkHref(work),
   });
 }
 
@@ -40,9 +48,9 @@ export default async function WebsiteCaseStudy({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
-  const website = getPublicWebsite(id);
-  const work = getPortfolioWork(id);
+  const { id: slug } = await params;
+  const work = getWorkBySlug(slug);
+  const website = work ? getPublicWebsite(work.id) : null;
 
   if (!website || !work) {
     notFound();
@@ -52,9 +60,19 @@ export default async function WebsiteCaseStudy({
   const updated = formatPortfolioDate(website.updatedAt);
   const body = work.summary || work.description;
   const visitHref = website.domain ? `https://${website.domain}` : work.url;
+  const cover = website.coverImage || work.image;
+  const path = getWorkHref(work);
 
   return (
     <article className="pb-2 pt-28">
+      <JsonLd
+        data={creativeWorkJsonLd({
+          title: work.title,
+          description: work.description,
+          image: cover,
+          path,
+        })}
+      />
       <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/works/"
@@ -68,7 +86,7 @@ export default async function WebsiteCaseStudy({
           <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
             <Image
               src={website.coverImage}
-              alt=""
+              alt={portfolioImageAlt(work)}
               fill
               className="object-cover"
               unoptimized
@@ -82,7 +100,11 @@ export default async function WebsiteCaseStudy({
               {website.logo || work.image ? (
                 <Image
                   src={website.logo || work.image}
-                  alt=""
+                  alt={
+                    website.logo
+                      ? portfolioLogoAlt(work.title)
+                      : portfolioImageAlt(work)
+                  }
                   width={64}
                   height={64}
                   className="h-full w-full object-contain p-1.5"
@@ -93,7 +115,7 @@ export default async function WebsiteCaseStudy({
                   width={64}
                   height={64}
                   category="website"
-                  icon={id === 'realview' ? House : undefined}
+                  icon={work.id === 'realview' ? House : undefined}
                 />
               )}
             </div>

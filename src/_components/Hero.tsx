@@ -1,5 +1,6 @@
 import { getCategoryLabel } from '@/data/portfolio';
 import { SITE } from '@/data/site-copy';
+import { portfolioImageAlt } from '@/lib/seo';
 import { getCombinedWorks, getFeaturedWorksForHomepage } from '@/data/works';
 import { headline, lede, primaryButton, secondaryButton } from '@/lib/studio';
 import { ArrowRight, Sparkle } from 'lucide-react';
@@ -95,7 +96,7 @@ export default function Hero() {
                     <div className="relative aspect-[16/10]">
                       <Image
                         src={work.image}
-                        alt=""
+                        alt={portfolioImageAlt(work)}
                         fill
                         className="object-cover object-top"
                         unoptimized

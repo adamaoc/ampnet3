@@ -1,0 +1,53 @@
+{
+  "gravity-rail": {
+    "slug": "gravity-rail",
+    "section": "websites",
+    "title": "Gravity Rail"
+  },
+  "c88dba6f-b3fa-46fb-8fce-5881dd308043": {
+    "slug": "emizel",
+    "section": "websites",
+    "title": "Emizel"
+  },
+  "a3258a5d-d450-4377-a878-7834701396ce": {
+    "slug": "txgarage",
+    "section": "websites",
+    "title": "TXGarage"
+  },
+  "6e954991-5a93-40ba-81e4-2a813b85ab47": {
+    "slug": "devision-media",
+    "section": "websites",
+    "title": "Devision Media"
+  },
+  "80f46314-46f7-46ff-88c2-1094c1e50719": {
+    "slug": "photopti",
+    "section": "app",
+    "title": "Photopti",
+    "legacySections": ["cli-tool"]
+  },
+  "14b5a8cc-23d3-4b5c-8148-a162fabc42cc": {
+    "slug": "w-ink",
+    "section": "cli-tool",
+    "title": "W-Ink"
+  },
+  "326556ad-58e9-48e1-a13c-00de528d11a0": {
+    "slug": "schedule-clean",
+    "section": "websites",
+    "title": "Schedule Clean"
+  },
+  "36247f43-b687-49b1-a51f-6fad95bd5a94": {
+    "slug": "pirate-ben",
+    "section": "websites",
+    "title": "Pirate Ben"
+  },
+  "937779d3-41af-47fa-9d99-c01f700d922e": {
+    "slug": "deepfake-goldfish",
+    "section": "websites",
+    "title": "Deepfake Goldfish"
+  },
+  "realview": {
+    "slug": "realview",
+    "section": "websites",
+    "title": "RealView"
+  }
+}

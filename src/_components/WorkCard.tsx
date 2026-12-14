@@ -1,5 +1,6 @@
 import PlaceholderImage from '@/_components/PlaceholderImage';
 import { getCategoryLabel, getWorkHref } from '@/data/portfolio';
+import { portfolioImageAlt, portfolioLogoAlt } from '@/lib/seo';
 import type { WorkItem } from '@/types';
 import { ArrowUpRight, House } from 'lucide-react';
 import Image from 'next/image';
@@ -97,7 +98,7 @@ function Thumb({
       >
         <Image
           src={work.image}
-          alt=""
+          alt={portfolioImageAlt(work)}
           fill
           className={`object-cover ${banner ? 'object-top' : ''} ${
             playful
@@ -116,7 +117,11 @@ function Thumb({
       {work.image ? (
         <Image
           src={work.image}
-          alt=""
+          alt={
+            work.image.split('?')[0].toLowerCase().includes('logo')
+              ? portfolioLogoAlt(work.title)
+              : portfolioImageAlt(work)
+          }
           width={56}
           height={56}
           className="h-full w-full object-contain p-1.5"

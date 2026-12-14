@@ -1,5 +1,15 @@
 import type { Website, WorkItem } from '@/types';
+import caseStudyRoutes from './case-study-routes.json';
 import { SITE } from './site-copy';
+
+type CaseStudyRoute = {
+  slug: string;
+  section: string;
+  title: string;
+  legacySections?: string[];
+};
+
+const ROUTES = caseStudyRoutes as Record<string, CaseStudyRoute>;
 
 // Public portfolio allowlist. AutoInk and ampnet.media are omitted.
 // Homepage features are the first six listed here. Both pages show work
@@ -582,9 +592,21 @@ export function getPublicWebsite(id: string): Website | null {
   };
 }
 
-export function getWorkHref(work: Pick<WorkItem, 'id' | 'type' | 'category'>): string {
-  if (work.type === 'website') return `/works/websites/${work.id}/`;
-  return `/works/${work.category}/${work.id}/`;
+/** Readable public slug. The stored id stays the stable key. */
+export function getWorkSlug(id: string): string {
+  return ROUTES[id]?.slug ?? id;
+}
+
+export function getWorkBySlug(slug: string): WorkItem | undefined {
+  return getPortfolioWorks().find(work => getWorkSlug(work.id) === slug);
+}
+
+export function getWorkHref(
+  work: Pick<WorkItem, 'id' | 'type' | 'category'>
+): string {
+  const slug = getWorkSlug(work.id);
+  if (work.type === 'website') return `/works/websites/${slug}/`;
+  return `/works/${work.category}/${slug}/`;
 }
 
 export function getCategoryLabel(category: string): string {
