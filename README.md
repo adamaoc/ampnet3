@@ -42,7 +42,8 @@ src/
 │   ├── page.tsx         # Home page
 │   ├── about/           # About page
 │   ├── contact/         # Contact page
-│   ├── magic/           # Magic page
+│   ├── pricing/         # Pricing page
+│   ├── not-found.tsx    # Page not found
 │   └── works/           # Works gallery with dynamic routes
 ├── components/ui/       # Reusable UI components
 ├── types/              # Centralized TypeScript definitions
@@ -52,8 +53,7 @@ src/
 │   └── index.ts        # Type exports
 ├── data/               # Static data files
 │   ├── portfolio.ts    # Public project list
-│   ├── works.ts        # Portfolio helpers
-│   └── blog.ts         # Blog-related data
+│   └── works.ts        # Portfolio helpers
 ├── lib/                # Utilities and configurations
 └── public/images/projects/ # Project covers and logos
 ```
@@ -220,11 +220,6 @@ Page views only. This site does not call `ampgauge()` for custom events. If eith
 - [x] **Responsive Design**: Mobile-first responsive layouts
 - [x] **Dark Mode**: Complete light/dark mode support
 - [x] **Contact**: Email address on the contact page. No form.
-- [x] **About Page Team Section**: Complete team member profiles with professional photos
-
-### 🔄 Remaining Tasks
-
-- [ ] **Magic page**: The page is still sample posts. It is not linked in the menu.
 
 ## 📋 Notes
 

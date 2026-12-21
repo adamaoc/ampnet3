@@ -10,6 +10,8 @@ export const SITE = {
     'AmpNet is a creative and development studio in Dallas, Texas, led by Adam Moore, CTO. We build websites, tools, and digital products for businesses and creators.',
   aboutClose:
     'One studio. Design, build, and keep the site running when that’s part of the job.',
+  aboutAdam:
+    'Adam leads the studio, and is a staff-level web developer with more than 15 years of experience.',
   contactHeading: 'Have something that needs building?',
   contactLede:
     'Websites, tools, or a product that needs a real interface. Tell us what you’re trying to ship.',
