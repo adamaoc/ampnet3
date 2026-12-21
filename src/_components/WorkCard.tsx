@@ -9,16 +9,17 @@ import Link from 'next/link';
 type WorkCardProps = {
   work: WorkItem;
   emphasis?: 'lead' | 'standard';
-  className?: string;
-  /** Home page only: lift, glow, and zoom on hover. */
+  /** Home page only: lift, glow, and zoom on hover. No "Featured" label. */
   playful?: boolean;
+  /** Span both grid columns, with a shorter picture from tablet size up. */
+  wide?: boolean;
 };
 
 export default function WorkCard({
   work,
   emphasis = 'standard',
-  className = '',
   playful = false,
+  wide = false,
 }: WorkCardProps) {
   const summary = work.summary || work.excerpt || work.description;
   const cover = Boolean(work.hasCover && work.image);
@@ -34,9 +35,9 @@ export default function WorkCard({
         playful
           ? 'transition duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-xl hover:shadow-orange-500/10 dark:hover:border-pink-500 dark:hover:shadow-pink-500/10'
           : ''
-      } ${className}`}
+      } ${wide ? 'md:col-span-2' : ''}`}
     >
-      <Thumb work={work} lead={lead} playful={playful} />
+      <Thumb work={work} lead={lead} playful={playful} wide={wide} />
       <div
         className={`min-w-0 flex-1 ${
           lead ? 'p-4 md:p-5' : banner ? 'px-4 py-3' : ''
@@ -54,7 +55,7 @@ export default function WorkCard({
             {getCategoryLabel(work.category)}
           </span>
         </div>
-        {work.featured ? (
+        {work.featured && !playful ? (
           <p className="mt-0.5 text-xs font-semibold text-teal-800 dark:text-teal-300">
             Featured
           </p>
@@ -83,10 +84,12 @@ function Thumb({
   work,
   lead,
   playful,
+  wide,
 }: {
   work: WorkItem;
   lead: boolean;
   playful: boolean;
+  wide: boolean;
 }) {
   const banner = Boolean(work.hasCover && work.image) && !lead;
   if (lead || banner) {
@@ -94,19 +97,24 @@ function Thumb({
       <div
         className={`relative overflow-hidden bg-slate-100 dark:bg-slate-800 ${
           lead ? 'aspect-[16/9]' : 'aspect-[3/1] md:aspect-[5/2]'
-        }`}
+        } ${wide ? 'md:aspect-[5/2]' : ''}`}
       >
         <Image
           src={work.image}
           alt={portfolioImageAlt(work)}
           fill
-          className={`object-cover ${banner ? 'object-top' : ''} ${
+          className={`object-cover object-top ${
             playful
               ? 'transition-transform duration-500 group-hover:scale-[1.04]'
               : ''
           }`}
           unoptimized
-          {...(lead ? { priority: true } : { loading: 'eager' as const })}
+          // Home cards sit below the first screen, so load them on scroll.
+          {...(playful
+            ? { loading: 'lazy' as const }
+            : lead
+              ? { priority: true }
+              : { loading: 'eager' as const })}
         />
       </div>
     );

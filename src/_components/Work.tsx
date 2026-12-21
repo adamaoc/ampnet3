@@ -1,5 +1,4 @@
 import WorkCard from '@/_components/WorkCard';
-import { isPortfolioLead } from '@/data/portfolio';
 import { getFeaturedWorksForHomepage } from '@/data/works';
 import { SITE } from '@/data/site-copy';
 import { headline, lede, secondaryButton } from '@/lib/studio';
@@ -21,24 +20,24 @@ export default function Work() {
             </h2>
             <p className={`${lede} mt-3 max-w-xl`}>{SITE.worksIntro}</p>
           </div>
-          <Link href={SITE.secondaryHref} className={secondaryButton}>
+          <Link
+            href={SITE.secondaryHref}
+            className={`${secondaryButton} min-h-11`}
+          >
             {SITE.secondaryCta}
           </Link>
         </div>
-        <div className="mt-10 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
-          {featuredWorks.map((work, index) => {
-            const lead = isPortfolioLead(work.id);
-            return (
-              <WorkCard
-                key={work.id}
-                work={work}
-                emphasis={lead ? 'lead' : 'standard'}
-                playful
-                // Newest work spans the full row.
-                className={index === 0 ? 'md:col-span-2' : undefined}
-              />
-            );
-          })}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {featuredWorks.map((work, index) => (
+            <WorkCard
+              key={work.id}
+              work={work}
+              emphasis="lead"
+              playful
+              // Newest work spans the full row.
+              wide={index === 0}
+            />
+          ))}
         </div>
       </div>
     </section>

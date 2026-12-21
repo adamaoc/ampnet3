@@ -82,7 +82,7 @@ export default function Navigation() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-6 items-center text-sm font-medium transition-colors ${
                   active
                     ? 'text-slate-950 dark:text-white'
                     : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
@@ -95,7 +95,10 @@ export default function Navigation() {
           })}
         </div>
 
-        <Link href={SITE.primaryHref} className={`${primaryButton} px-4`}>
+        <Link
+          href={SITE.primaryHref}
+          className={`${primaryButton} min-h-11 px-4 md:min-h-0`}
+        >
           {SITE.primaryCta}
         </Link>
 

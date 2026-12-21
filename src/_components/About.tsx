@@ -19,7 +19,7 @@ export default function About() {
               <p className={lede}>{SITE.about}</p>
               <Link
                 href="/about/"
-                className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-800 underline-offset-4 hover:underline dark:text-teal-300"
+                className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-800 underline-offset-4 hover:underline dark:text-teal-300 sm:mt-6 sm:min-h-6"
               >
                 About AmpNet
                 <ArrowRight
