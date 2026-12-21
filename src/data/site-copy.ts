@@ -16,7 +16,8 @@ export const SITE = {
   contactSecondary: 'Email contact@ampnetmedia.com.',
   worksIntro: 'Selected websites, tools, and products.',
   footerLine: 'Websites, tools, and digital products, built in Dallas.',
-  copyright: '© 2026 AmpNet.',
+  // The year is set when the site is built.
+  copyright: `© ${new Date().getFullYear()} AmpNet.`,
   primaryCta: 'Start a project',
   secondaryCta: 'See the work',
   primaryHref: '/contact/',
