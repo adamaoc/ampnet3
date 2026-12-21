@@ -26,7 +26,7 @@ export default function Contact({
           Email{' '}
           <a
             href={`mailto:${SITE.email}`}
-            className="font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-300"
+            className="py-3 font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-300 sm:py-1"
           >
             {SITE.email}
           </a>
@@ -76,7 +76,7 @@ function LoudContact() {
               Email{' '}
               <a
                 href={`mailto:${SITE.email}`}
-                className="font-semibold text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="py-3 font-semibold text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:py-1"
               >
                 {SITE.email}
               </a>

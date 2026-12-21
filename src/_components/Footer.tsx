@@ -20,12 +20,15 @@ export default function Footer() {
               {SITE.footerLine}
             </p>
           </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap gap-x-5 sm:gap-y-2"
+          >
             {LINKS.map(link => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white sm:min-h-6"
               >
                 {link.name}
               </Link>
@@ -35,7 +38,7 @@ export default function Footer() {
         <div className="flex flex-col gap-1 text-sm text-slate-600 dark:text-slate-300 sm:flex-row sm:items-center sm:justify-between">
           <a
             href={`mailto:${SITE.email}`}
-            className="font-medium text-slate-950 underline-offset-4 hover:underline dark:text-white"
+            className="inline-flex min-h-11 items-center self-start font-medium text-slate-950 underline-offset-4 hover:underline dark:text-white sm:min-h-6 sm:self-auto"
           >
             {SITE.email}
           </a>

@@ -41,7 +41,9 @@ const ORDER: string[] = [
   IDS.realview,
 ];
 
-const FEATURED = new Set<string>(ORDER.slice(0, 6));
+// Keep this an odd number. The home page shows the first card full width,
+// then fills rows of two.
+const FEATURED = new Set<string>(ORDER.slice(0, 7));
 const LEAD = new Set<string>([IDS.gravityRail, IDS.emizel, IDS.txgarage]);
 
 // Same screenshots already in the portfolio, saved locally so the cards
