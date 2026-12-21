@@ -36,7 +36,8 @@ export default function Hero() {
             className={`${headline} text-5xl leading-[1.02] sm:text-6xl md:text-7xl`}
           >
             {titleLead}{' '}
-            <span className="home-shine relative inline-block bg-gradient-to-r from-teal-700 via-orange-700 to-teal-700 bg-clip-text pr-1 text-transparent dark:from-teal-300 dark:via-orange-300 dark:to-pink-400">
+            {/* The gradient must start and end on the same color, or the loop shows a seam. */}
+            <span className="home-shine relative inline-block bg-gradient-to-r from-teal-700 via-orange-700 to-teal-700 bg-clip-text pr-1 text-transparent dark:bg-[linear-gradient(to_right_in_oklab,var(--color-teal-300),var(--color-orange-300),var(--color-pink-400),var(--color-orange-300),var(--color-teal-300))]">
               {titleLast}
               <svg
                 className="absolute -bottom-2 left-0 h-3 w-full text-orange-500 dark:text-pink-400"
