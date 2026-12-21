@@ -5,19 +5,22 @@ import Link from 'next/link';
 
 type ContactProps = {
   compact?: boolean;
+  /** Case study pages: line up with their wider column. */
+  wide?: boolean;
   /** Home page only: a full colour panel. */
   loud?: boolean;
 };
 
 export default function Contact({
   compact = false,
+  wide = false,
   loud = false,
 }: ContactProps) {
   if (loud) return <LoudContact />;
 
   return (
-    <section className={compact ? 'px-6 pb-10 pt-8' : 'px-6 pb-16 pt-8'}>
-      <div className="mx-auto max-w-3xl">
+    <section className={compact ? 'pb-10 pt-8' : 'pb-16 pt-8'}>
+      <div className={`mx-auto px-6 ${wide ? 'max-w-4xl' : 'max-w-3xl'}`}>
         <h2 className={`${headline} text-3xl md:text-4xl`}>
           {SITE.contactHeading}
         </h2>

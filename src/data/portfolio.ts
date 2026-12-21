@@ -82,6 +82,19 @@ const PHOTOPTI_DESCRIPTION = `<p>Drop in a folder of photos, pick a size and qua
 </ul>
 <p>Built with Electron and Sharp. The code is MIT licensed.</p>`;
 
+const WINK_REPO = 'https://github.com/ampnetmedia/wink-wysiwyg';
+
+// From the package README on npm.
+const WINK_DESCRIPTION = `<p>Add W-Ink to a React app and people can write formatted text without touching code. It covers headings, lists, links, images, and code blocks.</p>
+<ul>
+<li>Type @ to mention a person, or # to add a hashtag.</li>
+<li>Works with the Next.js 15 App Router. A separate viewer shows saved content.</li>
+<li>Cleans the HTML to guard against script attacks.</li>
+<li>Supports keyboard navigation and screen readers.</li>
+<li>Set the size, a light or dark theme, and your own brand color.</li>
+</ul>
+<p>Built with Tiptap and TypeScript. The code is MIT licensed.</p>`;
+
 const REALVIEW_SUMMARY =
   'Home-tour review site. Buyers review listings after in-person showings. Built by AmpNet.';
 
@@ -125,7 +138,7 @@ const COPY: Record<string, PortfolioCopy> = {
   [IDS.wink]: {
     title: 'W-Ink',
     summary: 'Open-source React WYSIWYG editor. Built by AmpNet.',
-    description: 'Open-source React WYSIWYG editor. Built by AmpNet.',
+    description: WINK_DESCRIPTION,
   },
   [IDS.scheduleClean]: {
     summary: 'Scheduling site for a Dallas cleaning business. Built by AmpNet.',
@@ -406,11 +419,17 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
     ),
     excerpt: 'Open-source React WYSIWYG editor. Built by AmpNet.',
     client: 'Open Source',
-    technologies: ['React', 'Typescript'],
-    githubUrl: 'https://github.com/ampnetmedia/wink-wysiwyg',
+    technologies: ['React', 'TypeScript', 'Tiptap', 'Tailwind CSS'],
+    githubUrl: WINK_REPO,
     date: '2025-09-08T00:00:00.000Z',
     createdAt: '2025-09-09T18:53:12.962Z',
     updatedAt: '2025-09-19T15:49:09.879Z',
+    tryIt: {
+      intro: 'W-Ink is on npm. Install it in your React app.',
+      commands: ['npm install @ampnet/wink-wysiwyg'],
+      note: 'The README on GitHub has a quick start, the Next.js setup, and every option.',
+      repoUrl: WINK_REPO,
+    },
   },
   [IDS.scheduleClean]: {
     ...baseWork(

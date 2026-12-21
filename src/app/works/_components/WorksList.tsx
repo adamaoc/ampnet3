@@ -23,30 +23,33 @@ const WorksList = ({ allWorks }: WorksListProps) => {
 
   return (
     <>
-      <div
-        className="mb-8 flex flex-wrap gap-2"
-        role="group"
-        aria-label="Filter work"
-      >
-        <FilterButton
-          active={selectedCategory === 'all'}
-          onClick={() => setSelectedCategory('all')}
-          label={`All (${allWorks.length})`}
-        />
-        {workCategories.map(category => {
-          const count = allWorks.filter(
-            work => work.category === category
-          ).length;
-          return (
-            <FilterButton
-              key={category}
-              active={selectedCategory === category}
-              onClick={() => setSelectedCategory(category)}
-              label={`${getCategoryGroupLabel(category)} (${count})`}
-            />
-          );
-        })}
-      </div>
+      {/* One category means nothing to filter. */}
+      {workCategories.length > 1 ? (
+        <div
+          className="mb-8 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter work"
+        >
+          <FilterButton
+            active={selectedCategory === 'all'}
+            onClick={() => setSelectedCategory('all')}
+            label={`All (${allWorks.length})`}
+          />
+          {workCategories.map(category => {
+            const count = allWorks.filter(
+              work => work.category === category
+            ).length;
+            return (
+              <FilterButton
+                key={category}
+                active={selectedCategory === category}
+                onClick={() => setSelectedCategory(category)}
+                label={`${getCategoryGroupLabel(category)} (${count})`}
+              />
+            );
+          })}
+        </div>
+      ) : null}
 
       {filteredItems.length > 0 ? (
         <div className="flex flex-col gap-3">

@@ -84,19 +84,19 @@ export default async function WorkCaseStudy({
       <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/works/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+          className="-mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white sm:mt-0 sm:min-h-6"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to work
         </Link>
 
         {work.image ? (
-          <div className="relative mt-6 aspect-[16/8] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+          <div className="relative mt-3 aspect-[16/8] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900 sm:mt-6">
             <Image
               src={work.image}
               alt={portfolioImageAlt(work)}
               fill
-              className="object-cover"
+              className="object-cover object-top"
               unoptimized
             />
           </div>
@@ -133,7 +133,9 @@ export default async function WorkCaseStudy({
               <h1 className={`${headline} mt-1 text-3xl md:text-4xl`}>
                 {work.title}
               </h1>
-              {work.summary ? <p className={`${lede} mt-4`}>{work.summary}</p> : null}
+              {work.summary ? (
+                <p className={`${lede} mt-4`}>{work.summary}</p>
+              ) : null}
               <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
                 {[work.client, date, work.duration].filter(Boolean).join(' · ')}
               </p>
@@ -208,7 +210,7 @@ export default async function WorkCaseStudy({
       {work.client === 'Open Source' ? <OpenSourceSection /> : null}
       {work.videoUrl ? <VideoSection videoUrl={work.videoUrl} /> : null}
 
-      <Contact />
+      <Contact wide />
     </article>
   );
 }

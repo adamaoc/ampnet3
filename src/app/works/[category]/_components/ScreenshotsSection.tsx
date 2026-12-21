@@ -8,8 +8,8 @@ type ScreenshotsSectionProps = {
 
 const ScreenshotsSection = ({ screenshots }: ScreenshotsSectionProps) => {
   return (
-    <section className="px-6 pt-6">
-      <div className={`${surface} mx-auto max-w-4xl p-6 md:p-8`}>
+    <section className="mx-auto max-w-4xl px-6 pt-6">
+      <div className={`${surface} p-6 md:p-8`}>
         <h2 className={`${headline} text-2xl`}>Screenshots</h2>
         <div className="mt-6 space-y-8">
           {screenshots.map(shot => (

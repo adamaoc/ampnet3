@@ -12,8 +12,15 @@ import routes from '../src/data/case-study-routes.json' with { type: 'json' };
 const ORIGIN = 'https://ampnet.media';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// Old addresses that no longer have a case study. They stay on the work list.
+// Old addresses that no longer have their own page.
 const preserved = [
+  {
+    // Sample blog page, removed.
+    from: '/magic',
+    to: '',
+    title: 'Home',
+    link: 'Go to the home page',
+  },
   {
     from: '/works/websites/f12af726-c2c4-48b5-8ff7-84d6c7fd6f12',
     to: '/works',

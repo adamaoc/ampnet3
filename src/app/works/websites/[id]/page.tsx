@@ -76,14 +76,14 @@ export default async function WebsiteCaseStudy({
       <div className="mx-auto max-w-4xl px-6">
         <Link
           href="/works/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+          className="-mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white sm:mt-0 sm:min-h-6"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to work
         </Link>
 
         {website.coverImage ? (
-          <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+          <div className="relative mt-3 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900 sm:mt-6">
             <Image
               src={website.coverImage}
               alt={portfolioImageAlt(work)}
@@ -169,7 +169,7 @@ export default async function WebsiteCaseStudy({
           ) : null}
         </div>
       </div>
-      <Contact compact />
+      <Contact compact wide />
     </article>
   );
 }

@@ -1,4 +1,9 @@
-import { headline, primaryButton, secondaryButton, surface } from '@/lib/studio';
+import {
+  headline,
+  primaryButton,
+  secondaryButton,
+  surface,
+} from '@/lib/studio';
 import type { WorkTryIt } from '@/types';
 import { Github, MessageSquare } from 'lucide-react';
 
@@ -8,8 +13,8 @@ type TryItSectionProps = {
 
 const TryItSection = ({ tryIt }: TryItSectionProps) => {
   return (
-    <section className="px-6 pt-6">
-      <div className={`${surface} mx-auto max-w-4xl p-6 md:p-8`}>
+    <section className="mx-auto max-w-4xl px-6 pt-6">
+      <div className={`${surface} p-6 md:p-8`}>
         <h2 className={`${headline} text-2xl`}>Try it</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">
           {tryIt.intro}

@@ -18,7 +18,7 @@ Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4. The live site is
 
 Dev server: `npm run dev` at http://localhost:3232
 
-Pages: home, about, contact, pricing, magic, works, and the work detail pages under `src/app/works/`.
+Pages: home, about, contact, pricing, works, and the work detail pages under `src/app/works/`.
 
 `__knowledge/` holds notes, not pages. `freelance-pricing.md` is the pricing worksheet. `elevator-pitch.md` is how Adam describes the studio. Do not turn these into site copy unless Adam asks. Client quotes live outside this repo. Do not copy them back in.
 
@@ -73,7 +73,7 @@ Dark mode is real. The nav toggle stores the choice in `localStorage` under `the
 
 See `src/app/layout.tsx` and `src/_components/Navigation.tsx`. Setting only one of them makes the page half-themed.
 
-Match the page you are editing. Pricing and magic use glassy panels (`backdrop-blur`, translucent backgrounds). The home nav is simpler. Do not spread one page's effects onto another page for consistency's sake.
+Match the page you are editing. Home uses glow, motion, and hover lift. The other pages are plainer: solid panels and no hover lift. Do not spread one page's effects onto another page for consistency's sake.
 
 Check a visual change in light and dark.
 
