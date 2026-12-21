@@ -68,14 +68,14 @@ export default function Navigation() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-slate-50/90 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/90">
       <nav
-        className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:px-6"
+        className="mx-auto flex max-w-[calc(64rem+3rem)] items-center gap-2 px-4 py-3 min-[390px]:gap-3 min-[390px]:px-6"
         aria-label="Primary"
       >
         <Link href="/" className={`${lockup} mr-auto text-lg`}>
           {SITE.name}
         </Link>
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-6 md:mr-3 md:flex">
           {NAV.map(item => {
             const active = isActive(pathname, item.href);
             return (
@@ -97,7 +97,7 @@ export default function Navigation() {
 
         <Link
           href={SITE.primaryHref}
-          className={`${primaryButton} min-h-11 px-4 md:min-h-0`}
+          className={`${primaryButton} min-h-11 whitespace-nowrap px-4 max-[359px]:hidden md:min-h-0`}
         >
           {SITE.primaryCta}
         </Link>
@@ -149,6 +149,13 @@ export default function Navigation() {
               {item.name}
             </Link>
           ))}
+          {/* The header has no room for this button on the smallest phones. */}
+          <Link
+            href={SITE.primaryHref}
+            className={`${primaryButton} mt-2 min-h-11 min-[360px]:hidden`}
+          >
+            {SITE.primaryCta}
+          </Link>
         </div>
       </div>
     </header>

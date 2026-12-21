@@ -78,9 +78,17 @@ html {
     scroll-behavior: auto;
   }
 
+  /* Tailwind v4 moves things with `scale` and `translate`, not `transform`. */
   [class*='hover:scale-']:hover,
   [class*='group-hover:scale-'] {
-    transform: none;
+    scale: none;
+  }
+
+  [class*='hover:translate-']:hover,
+  [class*='hover:-translate-']:hover,
+  [class*='group-hover:translate-'],
+  [class*='group-hover:-translate-'] {
+    translate: none;
   }
 }
 
