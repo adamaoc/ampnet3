@@ -56,6 +56,8 @@ export type WorkItem = {
   features?: WebsiteFeature[];
   /** App screenshots shown under the case study, in order. */
   screenshots?: WorkScreenshot[];
+  /** A live demo to show above "Try it". */
+  demo?: 'wink';
   /** How to run an open-source project from its code. */
   tryIt?: WorkTryIt;
 };

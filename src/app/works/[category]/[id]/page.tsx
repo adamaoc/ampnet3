@@ -19,7 +19,7 @@ import {
   secondaryButton,
   surface,
 } from '@/lib/studio';
-import { ArrowLeft, ArrowUpRight, Download, Github } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUpRight, Download, Github } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -29,6 +29,7 @@ import SafeHtml from '../_components/SafeHtml';
 import ScreenshotsSection from '../_components/ScreenshotsSection';
 import TryItSection from '../_components/TryItSection';
 import VideoSection from '../_components/VideoSection';
+import WinkDemoSection from '../_components/WinkDemoSection';
 
 export function generateStaticParams() {
   return getPortfolioWorks()
@@ -157,6 +158,12 @@ export default async function WorkCaseStudy({
                     {work.tryIt.download.label}
                   </a>
                 ) : null}
+                {work.demo ? (
+                  <a href="#demo" className={primaryButton}>
+                    Try the demo
+                    <ArrowDown className="h-4 w-4" />
+                  </a>
+                ) : null}
                 {work.githubUrl ? (
                   <a
                     href={work.githubUrl}
@@ -223,6 +230,7 @@ export default async function WorkCaseStudy({
       {work.screenshots?.length ? (
         <ScreenshotsSection screenshots={work.screenshots} />
       ) : null}
+      {work.demo === 'wink' ? <WinkDemoSection /> : null}
       {work.tryIt ? <TryItSection tryIt={work.tryIt} /> : null}
       {work.client === 'Open Source' ? <OpenSourceSection /> : null}
       {work.videoUrl ? <VideoSection videoUrl={work.videoUrl} /> : null}
