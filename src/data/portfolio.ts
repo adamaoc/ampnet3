@@ -458,6 +458,7 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
         height: 900,
       },
     ],
+    demo: 'wink',
     tryIt: {
       intro: 'Wink is on npm. Install it in your app.',
       commands: ['npm install @ampnet/wink-wysiwyg'],
