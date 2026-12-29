@@ -422,6 +422,7 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
       'https://www.npmjs.com/package/@ampnet/wink-wysiwyg'
     ),
     excerpt: WINK_SUMMARY,
+    logo: '/images/projects/wink-logo.png',
     client: 'Open Source',
     technologies: ['TypeScript', 'JavaScript', 'React', 'Tiptap'],
     githubUrl: WINK_REPO,
