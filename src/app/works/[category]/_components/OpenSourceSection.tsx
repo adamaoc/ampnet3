@@ -14,7 +14,7 @@ const OpenSourceSection = () => {
       <div className={`${surface} p-6 md:p-8`}>
         <h2 className={`${headline} text-2xl`}>Open source</h2>
         <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
-          AmpNet publishes tools with the code in public. Photopti and W-Ink are
+          AmpNet publishes tools with the code in public. Photopti and Wink are
           two of them.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">

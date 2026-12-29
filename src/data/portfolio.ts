@@ -84,16 +84,20 @@ const PHOTOPTI_DESCRIPTION = `<p>Drop in a folder of photos, pick a size and qua
 
 const WINK_REPO = 'https://github.com/ampnetmedia/wink-wysiwyg';
 
-// From the package README on npm.
-const WINK_DESCRIPTION = `<p>Add W-Ink to a React app and people can write formatted text without touching code. It covers headings, lists, links, images, and code blocks.</p>
+const WINK_SUMMARY =
+  'Open-source text editor that drops into any JavaScript app. Built by AmpNet.';
+
+// From the package README on npm, version 0.3.0.
+const WINK_DESCRIPTION = `<p>Add Wink to a website or app and people can write formatted text without touching code. It works in plain JavaScript, React, Next.js, and TanStack Start, or on a page with no build step.</p>
 <ul>
+<li>Headings, lists, checklists, tables, quotes, code, links, and images.</li>
+<li>Saves HTML or Markdown. In Markdown, an edit rewrites only the block that changed.</li>
 <li>Type @ to mention a person, or # to add a hashtag.</li>
-<li>Works with the Next.js 15 App Router. A separate viewer shows saved content.</li>
-<li>Cleans the HTML to guard against script attacks.</li>
-<li>Supports keyboard navigation and screen readers.</li>
-<li>Set the size, a light or dark theme, and your own brand color.</li>
+<li>Paste, drop, or pick an image, and your own code decides where it is stored.</li>
+<li>On a phone, the toolbar is one row that stays in view while you write.</li>
+<li>Light, dark, and automatic themes. Set your own colors with CSS variables.</li>
 </ul>
-<p>Built with Tiptap and TypeScript. The code is MIT licensed.</p>`;
+<p>Built with TypeScript on Tiptap. The code is MIT licensed.</p>`;
 
 const REALVIEW_SUMMARY =
   'Home-tour review site. Buyers review listings after in-person showings. Built by AmpNet.';
@@ -136,8 +140,8 @@ const COPY: Record<string, PortfolioCopy> = {
     description: PHOTOPTI_DESCRIPTION,
   },
   [IDS.wink]: {
-    title: 'W-Ink',
-    summary: 'Open-source React WYSIWYG editor. Built by AmpNet.',
+    title: 'Wink',
+    summary: WINK_SUMMARY,
     description: WINK_DESCRIPTION,
   },
   [IDS.scheduleClean]: {
@@ -421,25 +425,45 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
   [IDS.wink]: {
     ...baseWork(
       IDS.wink,
-      'W-Ink',
+      'Wink',
       'cli-tool',
       'work',
       '/images/projects/wink-cover.webp',
-      'Open-source React WYSIWYG editor. Built by AmpNet.',
+      WINK_SUMMARY,
       'https://www.npmjs.com/package/@ampnet/wink-wysiwyg'
     ),
-    excerpt: 'Open-source React WYSIWYG editor. Built by AmpNet.',
+    excerpt: WINK_SUMMARY,
+    logo: '/images/projects/wink-logo.png',
     client: 'Open Source',
-    technologies: ['React', 'TypeScript', 'Tiptap', 'Tailwind CSS'],
+    technologies: ['TypeScript', 'JavaScript', 'React', 'Tiptap'],
     githubUrl: WINK_REPO,
-    date: '2025-09-08T00:00:00.000Z',
+    date: '2025-09-08T12:00:00.000Z',
     createdAt: '2025-09-09T18:53:12.962Z',
-    updatedAt: '2025-09-19T15:49:09.879Z',
+    updatedAt: '2026-12-28T12:00:00.000Z',
+    screenshots: [
+      {
+        src: '/images/projects/wink-markdown.webp',
+        alt: 'Wink with a heading, a table, and a checklist, beside the Markdown it saves.',
+        caption:
+          'Wink can save Markdown. The table buttons appear when the cursor is in a table.',
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/images/projects/wink-themes.webp',
+        alt: 'Two Wink editors side by side, one light with blue links and one dark with orange links.',
+        caption:
+          'The same editor with the light theme, and with the dark theme and a custom accent color.',
+        width: 1440,
+        height: 900,
+      },
+    ],
     tryIt: {
-      intro: 'W-Ink is on npm. Install it in your React app.',
+      intro: 'Wink is on npm. Install it in your app.',
       commands: ['npm install @ampnet/wink-wysiwyg'],
-      note: 'The README on GitHub has a quick start, the Next.js setup, and every option.',
+      note: 'The README on GitHub has a quick start for plain JavaScript and React, every option, and a guide for moving from version 0.2.',
       repoUrl: WINK_REPO,
+      issuesUrl: `${WINK_REPO}/issues`,
     },
   },
   [IDS.scheduleClean]: {
@@ -542,7 +566,7 @@ function curatePortfolio(apiWorks: WorkItem[], sites: Website[]): WorkItem[] {
         category: 'website',
       };
     } else if (work.image && work.type !== 'website') {
-      // A logo file is not a page capture. W-Ink's file is a real editor shot.
+      // A logo file is not a page capture. Wink's file is a real editor shot.
       work = { ...work, hasCover: !isLogoArt(work.image) };
     }
 
