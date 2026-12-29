@@ -12,8 +12,14 @@ import {
 import { caseStudyMeta } from '@/lib/case-study-meta';
 import { portfolioImageAlt, portfolioLogoAlt } from '@/lib/seo';
 import { creativeWorkJsonLd } from '@/lib/structured-data';
-import { headline, lede, secondaryButton, surface } from '@/lib/studio';
-import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
+import {
+  headline,
+  lede,
+  primaryButton,
+  secondaryButton,
+  surface,
+} from '@/lib/studio';
+import { ArrowLeft, ArrowUpRight, Download, Github } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -140,6 +146,17 @@ export default async function WorkCaseStudy({
                 {[work.client, date, work.duration].filter(Boolean).join(' · ')}
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                {work.tryIt?.download ? (
+                  <a
+                    href={work.tryIt.download.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={primaryButton}
+                  >
+                    <Download className="h-4 w-4" />
+                    {work.tryIt.download.label}
+                  </a>
+                ) : null}
                 {work.githubUrl ? (
                   <a
                     href={work.githubUrl}
