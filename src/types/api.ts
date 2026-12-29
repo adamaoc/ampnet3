@@ -68,8 +68,19 @@ export type WorkScreenshot = {
   height: number;
 };
 
+export type WorkDownload = {
+  url: string;
+  label: string;
+  /** What to do the first time the app is opened, in order. */
+  steps: string[];
+  /** Leads into the commands, for people who cannot use the download. */
+  commandsIntro: string;
+};
+
 export type WorkTryIt = {
   intro: string;
+  /** A ready-made app to download, shown before the commands. */
+  download?: WorkDownload;
   /** Shell commands, one per line in the code block. */
   commands: string[];
   note?: string;

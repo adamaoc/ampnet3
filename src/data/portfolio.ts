@@ -77,7 +77,7 @@ const PHOTOPTI_DESCRIPTION = `<p>Drop in a folder of photos, pick a size and qua
 <li>Resize by width or by percentage, with a quality slider.</li>
 <li>Save as JPEG, WebP, or AVIF. Reads PNG, JPEG, WebP, GIF, TIFF, BMP, AVIF, HEIC, and HEIF.</li>
 <li>Rename a batch with numbered file names.</li>
-<li>Crop one photo as a cover image at a set size.</li>
+<li>Crop one photo as a cover image at a set size. iPhone HEIC photos work too.</li>
 <li>Keep or strip photo metadata. Cancel a batch while it runs.</li>
 </ul>
 <p>Built with Electron and Sharp. The code is MIT licensed.</p>`;
@@ -366,11 +366,11 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
     githubUrl: PHOTOPTI_REPO,
     date: '2026-06-23T12:00:00.000Z',
     createdAt: '2026-06-23T12:00:00.000Z',
-    updatedAt: '2026-11-25T12:00:00.000Z',
+    updatedAt: '2026-12-28T12:00:00.000Z',
     screenshots: [
       {
         src: '/images/projects/photopti-image-details.webp',
-        alt: 'Photopti gallery with one photo selected, showing its name, size, dimensions, and format, beside the batch settings.',
+        alt: 'Photopti gallery of 26 car photos with one selected, showing its name, size, dimensions, and format below the saved cover image.',
         caption:
           'Drop in files or whole folders. Click a photo to see its size and format, then set width, quality, and format for the batch.',
         width: 1440,
@@ -378,7 +378,7 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
       },
       {
         src: '/images/projects/photopti-cover-crop.webp',
-        alt: 'Photopti cover crop editor with a 16:9 crop box over a photo and controls for aspect, orientation, and output size.',
+        alt: 'Photopti cover crop editor with a 16:9 crop box around an SUV and controls for aspect, orientation, and output size.',
         caption:
           'Crop one photo as the cover image. 16:9, 1:1, 4:3, or free, by mouse or keyboard.',
         width: 1440,
@@ -386,7 +386,7 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
       },
       {
         src: '/images/projects/photopti-results.webp',
-        alt: 'Photopti after a batch, showing 98 percent saved, 16.8 MB down to 414.7 KB, and one file that could not be processed.',
+        alt: 'Photopti after a batch of 26 photos, showing 95 percent saved, 16.7 MB down to 870.5 KB.',
         caption:
           'See how much space the batch saved. Any file that fails is listed, and the rest still finish.',
         width: 1440,
@@ -395,14 +395,25 @@ const FALLBACK_WORKS: Record<string, WorkItem> = {
     ],
     tryIt: {
       intro:
-        'Photopti is not signed, so there is no app store listing or download button. To try it, get the code from GitHub and run it on your own computer. You need Git and Node.js 22.12 or newer.',
+        'Download the .dmg for a Mac with an Apple chip (M1 or newer) and macOS 13 or later. Photopti is not registered with Apple, so macOS blocks it the first time you open it:',
+      download: {
+        url: `${PHOTOPTI_REPO}/releases/latest`,
+        label: 'Download for Mac',
+        steps: [
+          'Drag Photopti into Applications, open it, and close the warning.',
+          'Open System Settings, then Privacy & Security, and scroll down to the message about Photopti.',
+          'Click Open Anyway and confirm. After that it opens normally.',
+        ],
+        commandsIntro:
+          'On an Intel Mac, Windows, or Linux, run it from the code. You need Git and Node.js 22.12 or newer.',
+      },
       commands: [
         `git clone ${PHOTOPTI_REPO}.git`,
         'cd photopti-app',
         'npm ci',
         'npm start',
       ],
-      note: 'The README on GitHub shows how to build an app for macOS, Windows, or Linux. Try it on a folder of your own photos, and open an issue if something breaks or you want a feature.',
+      note: 'Try it on a folder of your own photos, and open an issue if something breaks or you want a feature.',
       repoUrl: PHOTOPTI_REPO,
       issuesUrl: `${PHOTOPTI_REPO}/issues`,
     },
